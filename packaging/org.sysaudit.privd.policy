@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>SysAudit</vendor>
+  <vendor_url>https://github.com/sysaudit</vendor_url>
+
+  <action id="org.sysaudit.privd.usr">
+    <description>Exécuter la session privilégiée SysAudit (audits et maintenance encadrée)</description>
+    <description xml:lang="fr">Exécuter la session privilégiée SysAudit (audits et maintenance encadrée)</description>
+    <message>Authentification requise pour lancer la session privilégiée SysAudit (audits 23/23 et actions système typées).</message>
+    <message xml:lang="fr">Authentification requise pour lancer la session privilégiée SysAudit (audits 23/23 et actions système typées).</message>
+    <icon_name>sysaudit</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/sysaudit-privd</annotate>
+  </action>
+
+  <action id="org.sysaudit.privd.local">
+    <description>Exécuter la session privilégiée SysAudit (installation locale)</description>
+    <description xml:lang="fr">Exécuter la session privilégiée SysAudit (installation locale)</description>
+    <message>Authentification requise pour lancer la session privilégiée SysAudit (installation locale).</message>
+    <message xml:lang="fr">Authentification requise pour lancer la session privilégiée SysAudit (installation locale).</message>
+    <icon_name>sysaudit</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/local/bin/sysaudit-privd</annotate>
+  </action>
+</policyconfig>

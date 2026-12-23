@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=SysAudit
+GenericName=Suite Audit, Nettoyage & Protection Linux
+Comment=Suite tout-en-un 100% Rust (60 FPS) : Audit 23/23, Nettoyage TOML/APT, Treemap/Doublons, FIM/Cargo.lock, Mode Jeu v2 & Ctrl+K
+Exec=sysaudit-gui
+Icon=sysaudit
+Terminal=false
+Categories=System;Monitor;Security;Utility;
+Keywords=audit;forensic;cleaner;apt;wiper;storage;treemap;duplicates;shredder;fim;security;quarantine;gamemode;epp;system;rust;
+StartupNotify=true
+StartupWMClass=sysaudit-gui
+SingleMainWindow=true

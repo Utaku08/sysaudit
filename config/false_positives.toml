@@ -1,0 +1,17 @@
+# Règles personnalisées anti-faux positifs SysAudit
+# Les constats correspondants restent visibles dans l'onglet "Faux positifs"
+# et dans le rapport Markdown/JSON, mais sont exclus du calcul SysHealth.
+
+[[rules]]
+id = "user-secureboot-disabled-custom-kernel"
+module = "boot"
+check_id_regex = "^secure_boot_disabled$"
+evidence_regex = "(?i)(xanmod|custom|mok_optional)"
+justification = "Secure Boot volontairement désactivé pour noyau personnalisé (ex. XanMod)."
+
+[[rules]]
+id = "user-adguard-local-port-53"
+module = "dns_adguard"
+check_id_regex = "^dns_port_53_non_resolved$"
+evidence_regex = "AdGuardHome"
+justification = "AdGuard Home configuré intentionnellement comme résolveur local principal sur le port 53."

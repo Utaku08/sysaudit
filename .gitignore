@@ -1,0 +1,23 @@
+# Build & packaging artifacts
+target/
+dist/
+rapports/
+*.deb
+*.tar.gz
+*.sha256
+
+# Local databases & runtime settings
+*.db
+*.db-wal
+*.db-shm
+sysaudit-settings.json
+*.v2.json
+.env
+
+# Local IDE / agent scaffolding & private reports
+.agent/
+.antigravityignore
+AGENTS.md
+docs/AUDIT_ISSUES.md
+docs/Prompt de correct
+graphify-out/

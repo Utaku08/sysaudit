@@ -1,0 +1,24 @@
+{
+  "language": "fr",
+  "theme": "kudu_midnight",
+  "font_scale": 1.05,
+  "text_color_mode": "theme_default",
+  "custom_text_rgb": [
+    248,
+    250,
+    252
+  ],
+  "high_contrast_borders": false,
+  "advanced_mode": true,
+  "elevation_policy": "once_per_session",
+  "redact_output": false,
+  "fp_config_path": "/etc/sysaudit/false_positives.toml",
+  "export_dir": "",
+  "auto_export": true,
+  "auto_export_format": "both",
+  "cleaner_exclusions": [
+    "KeePass",
+    ".ssh"
+  ],
+  "journal_vacuum_mb": 100
+}

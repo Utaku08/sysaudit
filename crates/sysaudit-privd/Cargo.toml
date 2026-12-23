@@ -1,0 +1,21 @@
+[package]
+name = "sysaudit-privd"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+sysaudit-protocol = { path = "../sysaudit-protocol" }
+sysaudit-core = { path = "../sysaudit-core" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+clap.workspace = true
+chacha20poly1305.workspace = true
+argon2.workspace = true
+zeroize.workspace = true
+base64.workspace = true
+nix.workspace = true

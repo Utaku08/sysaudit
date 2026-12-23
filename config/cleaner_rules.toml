@@ -1,0 +1,122 @@
+# Catalogue externe de règles de nettoyage SysAudit (format TOML extensible)
+# Emplacements lus automatiquement (priorité croissante, déduplication par `id`) :
+#   1. /usr/share/sysaudit/cleaner_rules.toml
+#   2. <exe_dir>/config/cleaner_rules.toml (mode portable)
+#   3. /etc/sysaudit/cleaner_rules.toml
+#   4. ~/.config/sysaudit/cleaner_rules.toml
+#
+# Catégories valides : browsers, apps, dev, gaming, system, privacy
+# Actions valides    : user_remove_contents, user_remove_file
+# Utilisez "~/" en préfixe pour cibler le dossier personnel de l'utilisateur courant.
+# Le champ optionnel `file_regex` filtre uniquement les noms de fichiers correspondants.
+
+[[rules]]
+id = "toml-flatpak-repo-tmp"
+name = "Flatpak — Dépôts temporaires utilisateur"
+category = "apps"
+description = "Objets temporaires de téléchargement Flatpak (applications et données préservées)."
+paths = ["~/.local/share/flatpak/repo/tmp"]
+action = "user_remove_contents"
+default_selected = true
+
+[[rules]]
+id = "toml-snap-user-cache"
+name = "Snap — Caches utilisateur (~/snap/*/common/.cache)"
+category = "apps"
+description = "Fichiers temporaires de cache dans les répertoires Snap utilisateur."
+paths = ["~/snap/*/common/.cache", "~/.cache/snapd-desktop-integration"]
+action = "user_remove_contents"
+default_selected = true
+
+[[rules]]
+id = "toml-thumbnails-fail"
+name = "Miniatures échouées (~/.cache/thumbnails/fail)"
+category = "system"
+description = "Marqueurs d'échec de génération de miniatures bureau."
+paths = ["~/.cache/thumbnails/fail"]
+action = "user_remove_contents"
+default_selected = true
+
+[[rules]]
+id = "toml-mesa-vk-cache"
+name = "Vulkan / FOSSILIZE — Caches shaders GPU"
+category = "gaming"
+description = "Caches de pipelines Vulkan régénérables automatiquement au lancement des jeux."
+paths = ["~/.cache/radv_builtin_shaders", "~/.cache/intel_shader_cache"]
+action = "user_remove_contents"
+default_selected = true
+
+[[rules]]
+id = "toml-wine-dxvk-logs"
+name = "DXVK / VKD3D — Journaux de rendu (*.log)"
+category = "gaming"
+description = "Journaux de diagnostic DirectX/Vulkan générés dans le dossier personnel."
+paths = ["~/.local/share/lutris/runners/dxvk", "~/.cache/dxvk"]
+file_regex = '(?i)\.log$'
+action = "user_remove_contents"
+default_selected = true
+
+[[rules]]
+id = "toml-rust-analyzer-cache"
+name = "Rust Analyzer — Cache d'indexation IDE"
+category = "dev"
+description = "Cache de proc-macro et d'indexation rust-analyzer (régénéré à la demande)."
+paths = ["~/.cache/rust-analyzer"]
+action = "user_remove_contents"
+default_selected = true
+
+[[rules]]
+id = "toml-jetbrains-logs"
+name = "JetBrains — Journaux d'exécution (*.log)"
+category = "dev"
+description = "Anciens journaux IDE JetBrains sans toucher aux réglages ou plugins."
+paths = ["~/.local/share/JetBrains", "~/.config/JetBrains"]
+file_regex = '(?i)\.(log|hprof)$'
+action = "user_remove_contents"
+default_selected = true
+
+[[rules]]
+id = "toml-python-mypy-pytest"
+name = "Python — Caches Mypy / Black / Pylint"
+category = "dev"
+description = "Caches d'analyse statique et de formatage Python."
+paths = ["~/.cache/black", "~/.cache/mypy", "~/.cache/pylint"]
+action = "user_remove_contents"
+default_selected = true
+
+[[rules]]
+id = "toml-libreoffice-backup"
+name = "LibreOffice — Anciens fichiers de récupération temporaires"
+category = "apps"
+description = "Cache crash-report LibreOffice (documents utilisateur préservés)."
+paths = ["~/.config/libreoffice/4/crash"]
+action = "user_remove_contents"
+default_selected = true
+
+[[rules]]
+id = "toml-gimp-swap"
+name = "GIMP — Cache de tuiles et swap résiduel"
+category = "apps"
+description = "Fichiers swap laissés après une fermeture brutale de GIMP."
+paths = ["~/.config/GIMP/2.10", "~/.config/GIMP/3.0"]
+file_regex = '(?i)(gimpswap|\.tmp$)'
+action = "user_remove_contents"
+default_selected = true
+
+[[rules]]
+id = "toml-kdenlive-proxies"
+name = "Kdenlive — Clips proxy temporaires"
+category = "apps"
+description = "Aperçus vidéo temporaires régénérables depuis les projets Kdenlive."
+paths = ["~/.cache/kdenlive/proxy"]
+action = "user_remove_contents"
+default_selected = false
+
+[[rules]]
+id = "toml-cinnamon-spices-cache"
+name = "Cinnamon — Cache téléchargements Spices (applets/thèmes)"
+category = "system"
+description = "Archives temporaires du gestionnaire d'extensions Cinnamon."
+paths = ["~/.cache/cinnamon/spices"]
+action = "user_remove_contents"
+default_selected = true
